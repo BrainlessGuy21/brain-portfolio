@@ -238,6 +238,46 @@ linear-gradient(#ece6dacc,#ece6dacc) bottom right/16px 1px no-repeat,linear-grad
 @media(max-width:760px){#lite0{left:1.2rem}}
 #title,#title button{pointer-events:none}
 .introdone #intro{display:none}#tf .pg{margin-top:0}
+/* ---- mobile only: nothing below applies above 760px, so the PC look is untouched ---- */
+@media(max-width:760px){
+:root{--fs:15.5vw}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+#title,#glow{left:50%}
+#title{font-size:var(--fs)}
+.row{flex-direction:column;gap:1rem}.row .bar{display:none}
+.menu2{margin-bottom:5rem}
+.scrolled #lite0{opacity:0;pointer-events:none}
+.about .lab{letter-spacing:.2em}.about p{font-size:.9rem;line-height:1.8}.about .lead{font-size:1.1rem}
+.photo{width:30vw;min-width:6.5rem;margin:.2rem 8px .8rem 1rem}
+.elsewhere .soc{gap:.9rem}
+#ov{background:#050404}
+.oh{display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"logo lite tools" "nav nav nav";align-items:center;gap:.5rem .8rem;padding:.7rem 1rem}
+.oh .logo{grid-area:logo;font-size:1.4rem}.oh .litebtn{grid-area:lite;justify-self:start}.oh .ot{grid-area:tools}
+.oh nav{grid-area:nav;flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;gap:1.2rem;padding-right:2.6rem;scrollbar-width:none}
+.oh nav::-webkit-scrollbar{display:none}.oh nav a{white-space:nowrap;flex:none}
+.ox{top:3.9rem;right:.9rem}
+.mt small{display:none}.mt i{width:3rem}
+.ob section.on{padding:1.4rem 1rem 4rem}
+.mn h1{font-size:2rem}
+.fl{display:flex;gap:.5rem;overflow-x:auto;padding-bottom:.5rem}.fl a{flex:none;white-space:nowrap;gap:.7rem;border:1px solid #ece6da22}.fl a.on{border-color:var(--red)}
+.win{left:.4rem!important;top:.4rem!important;width:calc(100vw - .8rem);height:calc(100vh - .8rem)}
+.win.tw:not(.max){width:calc(100vw - .8rem)}
+.win.mn2{height:auto}
+.wbody{padding:1rem}.hero,.tw .hero{height:10rem}.wtitle{font-size:1.5rem}.tabs{gap:1rem}
+}
+.about p{text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+@media(max-width:760px){
+.tools{left:5.5rem;justify-content:flex-end;flex-wrap:wrap;row-gap:.5rem}
+.tools .mt{order:3;flex-basis:100%;justify-content:flex-end;margin:0}
+.tools button,.ot button,.litebtn,.ebar button{white-space:nowrap;letter-spacing:.12em}
+.ebar{gap:.9rem;padding:.7rem .9rem}
+.photo .chg{font-size:.55rem;letter-spacing:.06em;padding:.4rem;width:82%;white-space:normal;text-align:center;line-height:1.4}
+.chg2{font-size:.58rem;letter-spacing:.08em;padding:.45rem .6rem}
+.oh{grid-template-columns:auto 1fr auto auto;grid-template-areas:"logo lite snd full" "nav nav nav nav" "mt mt mt mt";row-gap:0}
+.oh .ot{display:contents}.oh #osnd{grid-area:snd}.oh #ofull{grid-area:full}.oh .ot .mt{grid-area:mt;justify-self:end;margin:.5rem 2.4rem 0 0}
+.oh nav{margin-top:.5rem}
+}
+@media(max-width:760px){.ox{position:relative;top:auto;right:auto;align-self:flex-end;margin:.35rem .9rem -2.1rem 0;z-index:2}.ob section.on{padding-top:3rem}}
 </style></head><body>
 <div id="intro" aria-hidden="true"><div class="iq"><p class="a">i think therefore i am</p><p class="c">— René Descartes</p></div></div>
 <div id="stage">
@@ -460,4 +500,5 @@ const QMAX=5000000;
 function usage(){let n=JSON.stringify(LD).length;['brain.about.v1','brain.ov.v1'].forEach(k=>{try{n+=(localStorage.getItem(k)||'').length}catch(e){}});return n}
 function meter(){if(!document.body.classList.contains('editing'))return;const p=Math.min(100,Math.round(usage()/QMAX*100));document.querySelectorAll('.mt').forEach(m=>{m.querySelector('b').style.width=p+'%';m.querySelector('em').textContent=p+'%';m.classList.toggle('hi',p>=85);m.title='Browser storage: about '+p+'% full'})}
 setInterval(meter,1000);meter();
+fxScr.addEventListener('scroll',()=>document.documentElement.classList.toggle('scrolled',fxScr.scrollTop>30),{passive:true});
 </script></body></html>
