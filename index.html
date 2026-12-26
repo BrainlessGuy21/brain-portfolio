@@ -382,7 +382,7 @@ try{saved=JSON.parse(localStorage.getItem(ST)||'null')}catch(e){}
 if(saved)applyData(saved);
 els.forEach(e=>e.addEventListener('paste',ev=>{ev.preventDefault();document.execCommand('insertText',false,(ev.clipboardData||window.clipboardData).getData('text'))}));
 function openKey(){$('key').hidden=false;$('kin').value='';$('kmsg').textContent='';$('kin').focus()}
-function tryKey(){if($('kin').value===KEY){$('key').hidden=true;startEdit()}else{$('kmsg').textContent='wrong key';$('kin').value='';$('kin').classList.add('shake');setTimeout(()=>$('kin').classList.remove('shake'),400)}}
+function tryKey(){if($('kin').value===KEY){$('key').hidden=true;startEdit()}else{$('kmsg').textContent='wrong key [hint:377]';$('kin').value='';$('kin').classList.add('shake');setTimeout(()=>$('kin').classList.remove('shake'),400)}}
 function wrap(){els.forEach(e=>{const t=e.textContent,sp=document.createElement('span');sp.className='ed';sp.textContent=t;sp.contentEditable='true';e.textContent='';e.append(sp)})}
 function startEdit(){document.body.classList.add('editing');wrap();pending=undefined;document.querySelector('.about').scrollIntoView({behavior:'smooth',block:'center'})}
 function endEdit(){document.body.classList.remove('editing');els.forEach(e=>{if(e.querySelector('.ed'))e.textContent=e.innerText.trim()})}
