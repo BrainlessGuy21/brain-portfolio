@@ -374,7 +374,7 @@ $('snd').onclick=()=>$('go').click();
 $('full').onclick=()=>{try{const r=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();r&&r.catch(()=>{})}catch(e){}};
 const intro=$('intro'),ttl=$('title');
 if(getComputedStyle(intro).display!='none'){ttl.setAttribute('inert','');const free=()=>{ttl.removeAttribute('inert');introOn=false;fxBody.classList.add('introdone');fxKick()};intro.addEventListener('animationend',e=>{if(e.animationName=='introOut')free()});setTimeout(free,10300)}else{introOn=false;fxBody.classList.add('introdone');fxKick()}
-const KEY='1234',ST='brain.about.v1',els=[...document.querySelectorAll('.about p:not(.lab)')],ph=document.querySelector('.photo'),defs=els.map(e=>e.textContent);
+const KEY='kolom',ST='brain.about.v1',els=[...document.querySelectorAll('.about p:not(.lab)')],ph=document.querySelector('.photo'),defs=els.map(e=>e.textContent);
 let saved=null,pending;
 function setImg(u){let im=ph.querySelector('img');if(!u){im&&im.remove();ph.classList.remove('has');return}if(!im){im=document.createElement('img');im.alt='Portrait';ph.prepend(im)}im.src=u;ph.classList.add('has')}
 function applyData(d){els.forEach((e,i)=>e.textContent=d&&d.t&&d.t[i]!=null?d.t[i]:defs[i]);setImg(d&&d.img)}
